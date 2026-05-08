@@ -21,8 +21,8 @@ namespace ULMSWinFormsApp.Forms
             string reportType = cmbReportType.Text;
             string studentId = txtReportStudentId.Text;
 
-            // Intentional poor performance simulation
-            Thread.Sleep(4000);
+            // Intentional poor performance simulation(fixed)line removed
+            
 
             StringBuilder report = new StringBuilder();
 
@@ -72,8 +72,9 @@ namespace ULMSWinFormsApp.Forms
             this.Close();
         }
 
+        private void FrmReports_Load(object sender, EventArgs e)
+        {
 
-
-
+        }
     }
 }

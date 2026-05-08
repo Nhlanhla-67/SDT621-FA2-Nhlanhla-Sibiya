@@ -42,27 +42,27 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(43, 56);
+            label1.Location = new Point(38, 42);
             label1.Name = "label1";
-            label1.Size = new Size(89, 20);
+            label1.Size = new Size(70, 15);
             label1.TabIndex = 0;
             label1.Text = "Report Type";
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(304, 56);
+            label2.Location = new Point(266, 42);
             label2.Name = "label2";
-            label2.Size = new Size(116, 20);
+            label2.Size = new Size(91, 15);
             label2.TabIndex = 1;
             label2.Text = "Student ID Filter";
             // 
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(525, 37);
+            label3.Location = new Point(459, 28);
             label3.Name = "label3";
-            label3.Size = new Size(104, 20);
+            label3.Size = new Size(83, 15);
             label3.TabIndex = 2;
             label3.Text = "Report Output";
             // 
@@ -70,23 +70,26 @@
             // 
             cmbReportType.FormattingEnabled = true;
             cmbReportType.Items.AddRange(new object[] { "Student Summary Report", "Marks Report", "Enrollment Report" });
-            cmbReportType.Location = new Point(43, 116);
+            cmbReportType.Location = new Point(38, 87);
+            cmbReportType.Margin = new Padding(3, 2, 3, 2);
             cmbReportType.Name = "cmbReportType";
-            cmbReportType.Size = new Size(151, 28);
+            cmbReportType.Size = new Size(133, 23);
             cmbReportType.TabIndex = 3;
             // 
             // txtReportStudentId
             // 
-            txtReportStudentId.Location = new Point(304, 116);
+            txtReportStudentId.Location = new Point(266, 87);
+            txtReportStudentId.Margin = new Padding(3, 2, 3, 2);
             txtReportStudentId.Name = "txtReportStudentId";
-            txtReportStudentId.Size = new Size(125, 27);
+            txtReportStudentId.Size = new Size(110, 23);
             txtReportStudentId.TabIndex = 4;
             // 
             // btnGenerateReport
             // 
-            btnGenerateReport.Location = new Point(12, 374);
+            btnGenerateReport.Location = new Point(10, 280);
+            btnGenerateReport.Margin = new Padding(3, 2, 3, 2);
             btnGenerateReport.Name = "btnGenerateReport";
-            btnGenerateReport.Size = new Size(249, 31);
+            btnGenerateReport.Size = new Size(218, 23);
             btnGenerateReport.TabIndex = 5;
             btnGenerateReport.Text = "Generate Report";
             btnGenerateReport.UseVisualStyleBackColor = true;
@@ -94,9 +97,10 @@
             // 
             // btnClearReport
             // 
-            btnClearReport.Location = new Point(304, 374);
+            btnClearReport.Location = new Point(266, 280);
+            btnClearReport.Margin = new Padding(3, 2, 3, 2);
             btnClearReport.Name = "btnClearReport";
-            btnClearReport.Size = new Size(249, 31);
+            btnClearReport.Size = new Size(218, 23);
             btnClearReport.TabIndex = 6;
             btnClearReport.Text = "Clear";
             btnClearReport.UseVisualStyleBackColor = true;
@@ -104,9 +108,10 @@
             // 
             // btnBackReport
             // 
-            btnBackReport.Location = new Point(605, 374);
+            btnBackReport.Location = new Point(529, 280);
+            btnBackReport.Margin = new Padding(3, 2, 3, 2);
             btnBackReport.Name = "btnBackReport";
-            btnBackReport.Size = new Size(249, 31);
+            btnBackReport.Size = new Size(218, 23);
             btnBackReport.TabIndex = 7;
             btnBackReport.Text = "Back";
             btnBackReport.UseVisualStyleBackColor = true;
@@ -114,19 +119,20 @@
             // 
             // txtReportOutput
             // 
-            txtReportOutput.Location = new Point(469, 88);
+            txtReportOutput.Location = new Point(410, 66);
+            txtReportOutput.Margin = new Padding(3, 2, 3, 2);
             txtReportOutput.Multiline = true;
             txtReportOutput.Name = "txtReportOutput";
             txtReportOutput.ReadOnly = true;
             txtReportOutput.ScrollBars = ScrollBars.Vertical;
-            txtReportOutput.Size = new Size(477, 234);
+            txtReportOutput.Size = new Size(418, 176);
             txtReportOutput.TabIndex = 8;
             // 
             // FrmReports
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(982, 573);
+            ClientSize = new Size(859, 430);
             Controls.Add(txtReportOutput);
             Controls.Add(btnBackReport);
             Controls.Add(btnClearReport);
@@ -136,9 +142,11 @@
             Controls.Add(label3);
             Controls.Add(label2);
             Controls.Add(label1);
+            Margin = new Padding(3, 2, 3, 2);
             Name = "FrmReports";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Umoja Learning Management System - Reports";
+            Load += FrmReports_Load;
             ResumeLayout(false);
             PerformLayout();
         }

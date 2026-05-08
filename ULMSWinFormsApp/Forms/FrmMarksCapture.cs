@@ -19,36 +19,44 @@ namespace ULMSWinFormsApp.Forms
         private void btnCalculateResults_Click(object sender, EventArgs e)
         {
             // Intentional weak validation and faulty average logic for testing purposes
-            MarkRecord record = new MarkRecord();
-
-            record.StudentId = txtMarkStudentId.Text;
-            record.StudentName = txtMarkStudentName.Text;
-            record.Subject1 = Convert.ToDouble(txtSubject1.Text);
-            record.Subject2 = Convert.ToDouble(txtSubject2.Text);
-            record.Subject3 = Convert.ToDouble(txtSubject3.Text);
-
-            // Intentional faulty calculation
-            record.Average = record.Subject1 + record.Subject2 + record.Subject3 / 3;
-
-            if (record.Average >= 50)
+            try
             {
-                record.ResultStatus = "PASS";
-            }
-            else
-            {
-                record.ResultStatus = "FAIL";
-            }
+                MarkRecord record = new MarkRecord();
+                record.StudentId = txtMarkStudentId.Text;
+                record.StudentName = txtMarkStudentName.Text;
 
-            txtMarksOutput.Text =
-                "Marks processed successfully!" + Environment.NewLine +
-                "Student ID: " + record.StudentId + Environment.NewLine +
-                "Student Name: " + record.StudentName + Environment.NewLine +
-                "Subject 1: " + record.Subject1 + Environment.NewLine +
-                "Subject 2: " + record.Subject2 + Environment.NewLine +
-                "Subject 3: " + record.Subject3 + Environment.NewLine +
-                "Average: " + record.Average + Environment.NewLine +
-                "Final Result: " + record.ResultStatus;
-        }
+                // Added basic TryParse/Convert safety
+                record.Subject1 = Convert.ToDouble(string.IsNullOrEmpty(txtSubject1.Text) ? "0" : txtSubject1.Text);
+                record.Subject2 = Convert.ToDouble(string.IsNullOrEmpty(txtSubject2.Text) ? "0" : txtSubject2.Text);
+                record.Subject3 = Convert.ToDouble(string.IsNullOrEmpty(txtSubject3.Text) ? "0" : txtSubject3.Text);
+
+                // Corrected Bodmas calculation
+                record.Average = (record.Subject1 + record.Subject2 + record.Subject3) / 3.0;
+
+                if (record.Average >= 50)
+                {
+                    record.ResultStatus = "PASS";
+                }
+                else
+                {
+                    record.ResultStatus = "FAIL";
+                }
+
+                txtMarksOutput.Text =
+                    "Marks processed successfully!\r\n" +
+                    "Student ID: " + record.StudentId + "\r\n" +
+                    "Student Name: " + record.StudentName + "\r\n" +
+                    "Subject 1: " + record.Subject1 + "\r\n" +
+                    "Subject 2: " + record.Subject2 + "\r\n" +
+                    "Subject 3: " + record.Subject3 + "\r\n" +
+                    "Average: " + Math.Round(record.Average, 2) + "\r\n" +
+                    "Final Result: " + record.ResultStatus;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Please ensure all marks are valid numbers. Error: " + ex.Message);
+            }
+        } // <--- THIS WAS THE MISSING BRACE
 
         private void btnClearMarks_Click(object sender, EventArgs e)
         {
@@ -66,6 +74,9 @@ namespace ULMSWinFormsApp.Forms
             this.Close();
         }
 
+        private void FrmMarksCapture_Load(object sender, EventArgs e)
+        {
 
+        }
     }
 }
